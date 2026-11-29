@@ -11,6 +11,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test-install-script:
+    name: Install Script
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell syntax
+        run: bash -n install.sh tests/test-install-detection.sh
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Run ShellCheck
+        run: shellcheck install.sh tests/test-install-detection.sh
+      - name: Test installer distro detection
+        run: bash tests/test-install-detection.sh
+
   build-ghostty-binary:
     name: Binary Tip
     uses: ./.github/workflows/binary-build.yml
