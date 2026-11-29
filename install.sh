@@ -39,11 +39,16 @@ case "$ID" in
     fi
     ;;
 
+  goldendoglinux)
+    # GoldenDog Linux is Debian-based and uses Debian release codenames.
+    DISTRO_NAME="GoldenDog Linux"
+    ;&
+
   debian)
     if [[ "$VERSION_CODENAME" =~ ^(trixie|forky)$ ]]; then
       SUFFIX="${ARCH}_${VERSION_CODENAME}"
     else
-      echo "This installer is not compatible with Debian $VERSION_CODENAME"
+      echo "This installer is not compatible with ${DISTRO_NAME:-Debian} $VERSION_CODENAME"
       exit 1
     fi
     ;;
