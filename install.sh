@@ -48,6 +48,22 @@ case "$ID" in
     fi
     ;;
 
+  devuan)
+    # Map Devuan versions to Debian codenames. VERSION_ID is more reliable
+    # than VERSION_CODENAME, which can contain multiple names (for example,
+    # "freia ceres").
+    declare -A DEVUAN_TO_DEBIAN=(
+      ["6"]="trixie"
+      ["7"]="forky"
+    )
+    DEBIAN_CODENAME=${DEVUAN_TO_DEBIAN[$VERSION_ID]}
+    if [ -z "$DEBIAN_CODENAME" ]; then
+      echo "This installer is not compatible with Devuan GNU/Linux $VERSION_ID"
+      exit 1
+    fi
+    SUFFIX="${ARCH}_${DEBIAN_CODENAME}"
+    ;;
+
   kali)
     # Map Kali versions to Debian codenames
     declare -A KALI_TO_DEBIAN=(
