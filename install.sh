@@ -39,7 +39,7 @@ case "$ID" in
     fi
     ;;
 
-  debian)
+  debian|goldendoglinux)
     if [[ "$VERSION_CODENAME" =~ ^(trixie|forky)$ ]]; then
       SUFFIX="${ARCH}_${VERSION_CODENAME}"
     else
