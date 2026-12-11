@@ -20,3 +20,9 @@ Ghostty PPA packaging source is at `build-ppa/ghostty`. Ghostty publishes a "tip
 Zig PPA packaging source is at `zig0.17/debian`. We also have some non-standard scripts in this build-ppa dir to fetch sources, do minor workarounds, and perform the PPA builds.
 
 Zig packages use the version scheme `UPSTREAMVERSION~ppaN-0~CODENAME1`. Zig 0.17 requires LLVM 22, so zig PPA builds only target resolute (noble lacks LLVM 22).
+
+## Patching Strategy
+
+Patches in `ghostty/debian/patches/` only need to apply to the current ghostty `main` (the nightly "tip" source), not to older stable releases. Keep it simple: don't add scripts or conditional logic to make one patch set work across several upstream versions. When upstream fixes something we patch, or a patch stops applying, update or delete the patch on `main`.
+
+If we need to build an older stable release again (e.g. 1.4.0), make a branch off `main` from the commit/tag where that release last built successfully, and do the release build from that branch.
