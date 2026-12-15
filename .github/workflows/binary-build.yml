@@ -44,8 +44,11 @@ jobs:
             ZIG_VERSION=${{ inputs.zig_version }}
           push: false
           load: true
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Give each matrix entry its own cache scope. With the default shared
+          # scope, parallel matrix jobs overwrite each other's cache manifest and
+          # can end up referencing blobs that were evicted (BlobNotFound).
+          cache-from: type=gha,scope=${{ matrix.builds.distro }}-${{ matrix.builds.version }}-${{ matrix.arch }}-${{ inputs.zig_version }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.builds.distro }}-${{ matrix.builds.version }}-${{ matrix.arch }}-${{ inputs.zig_version }}
 
       - name: Checkout ghostty-ubuntu
         uses: actions/checkout@v6
