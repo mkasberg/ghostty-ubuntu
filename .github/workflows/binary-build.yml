@@ -44,9 +44,10 @@ jobs:
             ZIG_VERSION=${{ inputs.zig_version }}
           push: false
           load: true
-          # Give each matrix entry its own cache scope. With the default shared
-          # scope, parallel matrix jobs overwrite each other's cache manifest and
-          # can end up referencing blobs that were evicted (BlobNotFound).
+          # Give each matrix entry its own cache scope so parallel matrix jobs
+          # don't overwrite each other's cache manifest. Note that layer blobs
+          # are keyed by digest and shared across scopes, so a broken blob entry
+          # (BlobNotFound) has to be fixed by deleting it from the Actions cache.
           cache-from: type=gha,scope=${{ matrix.builds.distro }}-${{ matrix.builds.version }}-${{ matrix.arch }}-${{ inputs.zig_version }}
           cache-to: type=gha,mode=max,scope=${{ matrix.builds.distro }}-${{ matrix.builds.version }}-${{ matrix.arch }}-${{ inputs.zig_version }}
 
