@@ -39,7 +39,8 @@ RUN DEBIAN_FRONTEND="noninteractive" apt-get -qq update && \
 # Install zig
 # https://ziglang.org/download/
 ARG ZIG_VERSION="0.14.1"
-RUN wget -q "https://ziglang.org/download/$ZIG_VERSION/zig-$(uname -m)-linux-$ZIG_VERSION.tar.xz" && \
+RUN echo "https://ziglang.org/download/$ZIG_VERSION/zig-$(uname -m)-linux-$ZIG_VERSION.tar.xz" && \
+    wget -q "https://ziglang.org/download/$ZIG_VERSION/zig-$(uname -m)-linux-$ZIG_VERSION.tar.xz" && \
     wget -q "https://ziglang.org/download/$ZIG_VERSION/zig-$(uname -m)-linux-$ZIG_VERSION.tar.xz.minisig" && \
     minisign -Vm "zig-$(uname -m)-linux-$ZIG_VERSION.tar.xz" -P "RWSGOq2NVecA2UPNdBUZykf1CCb147pkmdtYxgb3Ti+JO/wCYvhbAb/U" && \
     tar -xf "zig-$(uname -m)-linux-$ZIG_VERSION.tar.xz" -C /opt && \
